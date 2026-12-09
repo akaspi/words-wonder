@@ -17,13 +17,12 @@ Then open the address printed in the terminal.
 
 | Command | What it does |
 | --- | --- |
-| `npm run build` | Builds the production version into `dist/` |
-| `npm run preview` | Serves the production build locally |
+| `npm run build` | Builds the static site into `dist/client/` |
 | `npm run lint` | Checks the code for mistakes |
 
 ## How it is put together
 
-- **Stack**: React 19 with [TanStack Start](https://tanstack.com/start) (file-based routes, server-rendered), Tailwind CSS for styling, and the Cloudflare Vite plugin for running and building the server side.
+- **Stack**: React 19 with [TanStack Start](https://tanstack.com/start) (file-based routes) and Tailwind CSS for styling. It builds to a plain static site: no server, the game runs entirely in the browser.
 - **Pages** live in `src/routes/`:
   - `index.jsx` — pick or create a player
   - `levels.jsx` — the forest trail of levels
@@ -32,4 +31,10 @@ Then open the address printed in the terminal.
 - **Words and levels** are defined in `src/lib/vocabulary.js`.
 - **Saved progress** (players, stars, rounds in progress) is handled by `src/lib/gameStore.js`.
 - **Forest artwork and UI pieces** are in `src/components/`.
-- There is no `index.html`: the page shell is rendered from `src/routes/__root.jsx`.
+- There is no hand-written `index.html`: the build generates it from `src/routes/__root.jsx`.
+
+## Publishing
+
+Every push to `main` is built and published to GitHub Pages by `.github/workflows/deploy.yml`.
+
+The site is served from a sub-folder there (`/words-wonder/`), which the workflow passes to the build as `BASE_PATH`. The build also writes a `404.html` copy of the page so that refreshing or opening a link to an inner page (such as `/levels`) still loads the game.

@@ -1,32 +1,25 @@
 import { fileURLToPath } from "node:url";
-import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
-// Libraries bundled up front in dev, for the browser and the server. Without this, the
-// first page to use one makes Vite re-bundle mid-request and that request fails.
-const PREBUNDLE = [
-  "@radix-ui/react-slot",
-  "canvas-confetti",
-  "class-variance-authority",
-  "clsx",
-  "lucide-react",
-  "tailwind-merge",
-];
+// The folder the site is served from: "/" locally, "/words-wonder/" on GitHub Pages
+// (the publish workflow sets BASE_PATH).
+const base = `/${(process.env.BASE_PATH ?? "").replace(/^\/|\/$/g, "")}/`.replace("//", "/");
 
 export default defineConfig({
+  base,
   resolve: {
     // "@/..." points at src/ (mirrored in jsconfig.json for the editor).
     alias: { "@": fileURLToPath(new URL("./src", import.meta.url)) },
   },
-  optimizeDeps: { include: PREBUNDLE },
-  environments: {
-    ssr: { optimizeDeps: { include: PREBUNDLE } },
-  },
   plugins: [
-    cloudflare({ viteEnvironment: { name: "ssr" } }),
-    tanstackStart({ srcDirectory: "src" }),
+    tanstackStart({
+      srcDirectory: "src",
+      router: { basepath: base },
+      // Static site: the build writes one HTML shell and the game runs entirely in the browser.
+      spa: { enabled: true, prerender: { outputPath: "/index.html" } },
+    }),
     react(),
   ],
 });
