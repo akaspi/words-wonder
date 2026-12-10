@@ -2,6 +2,8 @@
 
 A Hebrew word-learning game for kids, set on a trail through a magical forest. Each player picks a forest friend as their avatar, then works through levels of words, earning stars and unlocking the next clearing as they go.
 
+**Play it here: https://akaspi.github.io/words-wonder/**
+
 Everything is saved on the device itself (in the browser's local storage), so there are no accounts and nothing to sign in to.
 
 ## Run it locally
@@ -29,6 +31,7 @@ Then open the address printed in the terminal.
   - `play.$levelId.jsx` — a round of the game
   - `profile.jsx` — rename a player, change avatar, reset progress
 - **Words and levels** are defined in `src/lib/vocabulary.js`.
+- **Hearing a word**: the speaker button next to each English word reads it aloud using the device's built-in voice (`src/lib/speak.js`).
 - **Saved progress** (players, stars, rounds in progress) is handled by `src/lib/gameStore.js`.
 - **Forest artwork and UI pieces** are in `src/components/`.
 - There is no hand-written `index.html`: the build generates it from `src/routes/__root.jsx`.

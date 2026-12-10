@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, X } from "lucide-react";
 import ForestBackdrop from "@/components/ForestBackdrop";
+import SpeakButton from "@/components/SpeakButton";
 import { ALL_WORDS, LEVELS, getLevel } from "@/lib/vocabulary";
 import { useGame } from "@/lib/useGame";
 import { finishLevel, isLevelUnlocked, saveLevelSession } from "@/lib/gameStore";
@@ -227,7 +228,10 @@ function PlayPage() {
           <p dir="rtl" className="font-hebrew text-sm font-bold text-[#43A66F]">
             מה זה בעברית?
           </p>
-          <p className="mt-4 font-heading text-5xl font-semibold text-[#3A2E24]">{current.en}</p>
+          <div className="mt-4 flex items-center justify-center gap-4">
+            <p className="font-heading text-5xl font-semibold text-[#3A2E24]">{current.en}</p>
+            <SpeakButton word={current.en} />
+          </div>
         </div>
 
         <div className="mt-5 space-y-3">
