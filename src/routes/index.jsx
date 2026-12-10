@@ -120,7 +120,7 @@ function HomePage() {
           )}
 
           <p dir="rtl" className="mt-6 text-center font-hebrew text-xs text-[#795548]/70">
-            נשמר רק במכשיר הזה · עובד גם בלי אינטרנט
+            נשמר רק במכשיר הזה
           </p>
         </div>
       </main>
