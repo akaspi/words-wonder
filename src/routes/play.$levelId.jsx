@@ -71,6 +71,11 @@ function PlayPage() {
     return () => clearTimeout(timer.current);
   }, [levelId, active?.id]);
 
+  // Nobody is playing yet (a fresh device, or a shared link): start at the player picker.
+  useEffect(() => {
+    if (ready && !active) navigate({ to: "/", replace: true });
+  }, [ready, active, navigate]);
+
   // Levels open one after another: a locked level sends the player back to the path.
   useEffect(() => {
     if (!ready || !active || !level) return;
@@ -224,14 +229,12 @@ function PlayPage() {
           </span>
         </div>
 
-        <div className="mt-8 rounded-[32px] border-2 border-[#CDEBD6] bg-white/92 px-6 py-8 text-center shadow-[0_18px_40px_-30px_rgba(67,166,111,0.8)]">
+        <div className="relative mt-8 rounded-[32px] border-2 border-[#CDEBD6] bg-white/92 px-6 py-8 text-center shadow-[0_18px_40px_-30px_rgba(67,166,111,0.8)]">
           <p dir="rtl" className="font-hebrew text-sm font-bold text-[#43A66F]">
             מה זה בעברית?
           </p>
-          <div className="mt-4 flex items-center justify-center gap-4">
-            <p className="font-heading text-5xl font-semibold text-[#3A2E24]">{current.en}</p>
-            <SpeakButton word={current.en} />
-          </div>
+          <p className="mt-4 font-heading text-5xl font-semibold text-[#3A2E24]">{current.en}</p>
+          <SpeakButton word={current.en} className="absolute bottom-3 left-3" />
         </div>
 
         <div className="mt-5 space-y-3">

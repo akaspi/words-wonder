@@ -7,7 +7,7 @@ export default function PlayerCard({ profile, onSelect, onRemove }) {
   const [confirming, setConfirming] = useState(false);
 
   return (
-    <div className="relative h-full">
+    <div className="relative h-full w-full">
       <button
         type="button"
         onClick={onSelect}
@@ -67,7 +67,7 @@ export function NewPlayerCard({ onClick }) {
     <button
       type="button"
       onClick={onClick}
-      className="flex flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-dashed border-[#43A66F]/40 bg-white/40 p-5 text-[#43A66F] transition active:scale-95"
+      className="flex w-full flex-col items-center justify-center gap-2 rounded-[28px] border-2 border-dashed border-[#43A66F]/40 bg-white/40 p-5 text-[#43A66F] transition active:scale-95"
     >
       <span className="flex h-16 w-16 items-center justify-center rounded-full bg-[#43A66F]/12">
         <Plus className="h-8 w-8" />

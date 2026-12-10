@@ -21,6 +21,9 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+// Two cards per row on a phone, three on anything wider.
+const CARD_SLOT = "flex w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.667rem)]";
+
 function HomePage() {
   const { pick } = Route.useSearch();
   const { ready, profiles, refresh } = useGame();
@@ -99,16 +102,20 @@ function HomePage() {
               onCancel={profiles.length > 0 ? () => setCreating(false) : null}
             />
           ) : (
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            // Right to left, so players start on the right and "new player" ends the row on the left.
+            <div dir="rtl" className="flex flex-wrap justify-center gap-4">
               {profiles.map((profile) => (
-                <PlayerCard
-                  key={profile.id}
-                  profile={profile}
-                  onSelect={() => start(profile.id)}
-                  onRemove={() => handleRemove(profile.id)}
-                />
+                <div key={profile.id} className={CARD_SLOT}>
+                  <PlayerCard
+                    profile={profile}
+                    onSelect={() => start(profile.id)}
+                    onRemove={() => handleRemove(profile.id)}
+                  />
+                </div>
               ))}
-              <NewPlayerCard onClick={() => setCreating(true)} />
+              <div className={CARD_SLOT}>
+                <NewPlayerCard onClick={() => setCreating(true)} />
+              </div>
             </div>
           )}
 
