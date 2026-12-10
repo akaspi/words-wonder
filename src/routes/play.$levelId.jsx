@@ -3,6 +3,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, Check, X } from "lucide-react";
 import ForestBackdrop from "@/components/ForestBackdrop";
 import SpeakButton from "@/components/SpeakButton";
+import GameFinale from "@/components/GameFinale";
 import { ALL_WORDS, LEVELS, getLevel } from "@/lib/vocabulary";
 import { useGame } from "@/lib/useGame";
 import { finishLevel, isLevelUnlocked, saveLevelSession } from "@/lib/gameStore";
@@ -37,6 +38,8 @@ async function celebrate(big) {
     colors: ["#43A66F", "#FFD66B", "#B9E8B4", "#795548"],
   });
 }
+
+const isLastLevel = (level) => level.id === LEVELS[LEVELS.length - 1].id;
 
 function PlayPage() {
   const { levelId } = Route.useParams();
@@ -94,7 +97,8 @@ function PlayPage() {
       results: game.results,
     });
     refresh();
-    if (stars === 3) celebrate(true);
+    // The last level ends with its own, bigger celebration (GameFinale).
+    if (stars === 3 && !isLastLevel(level)) celebrate(true);
   }, [game?.done]);
 
   const current = game && !game.done ? game.queue[game.pos] : null;
@@ -164,6 +168,21 @@ function PlayPage() {
         : missed <= 2
           ? "כמעט מושלם. עבודה נהדרת!"
           : "סיימתם! המילים המאתגרות יחזרו בסיבוב הבא.";
+
+    if (isLastLevel(level)) {
+      return (
+        <div className="relative min-h-screen">
+          <ForestBackdrop />
+          <main className="mx-auto flex min-h-screen w-full max-w-md flex-col justify-center px-5 py-10">
+            <GameFinale
+              correct={total - missed}
+              total={total}
+              onDone={() => navigate({ to: "/levels" })}
+            />
+          </main>
+        </div>
+      );
+    }
 
     return (
       <div className="relative min-h-screen">
