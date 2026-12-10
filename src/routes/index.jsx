@@ -53,7 +53,7 @@ function HomePage() {
     navigate({ to: "/levels" });
   };
 
-  // A single player on this tablet goes straight into the forest;
+  // A single player on this device goes straight into the forest;
   // the picker only appears when Home was tapped on the path, or when
   // there is more than one player to choose from.
   const soloStart =
@@ -120,7 +120,7 @@ function HomePage() {
           )}
 
           <p dir="rtl" className="mt-6 text-center font-hebrew text-xs text-[#795548]/70">
-            נשמר רק בטאבלט הזה · עובד גם בלי אינטרנט
+            נשמר רק במכשיר הזה · עובד גם בלי אינטרנט
           </p>
         </div>
       </main>
